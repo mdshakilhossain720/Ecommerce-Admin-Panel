@@ -1,180 +1,69 @@
 import {
-  IconBarrierBlock,
   IconBrowserCheck,
-  IconBug,
-  IconChecklist,
-  IconError404,
+  IconBuildingWarehouse,
+  IconCategory,
+  IconChartBar,
+  IconCreditCard,
   IconHelp,
   IconLayoutDashboard,
-  IconLock,
-  IconLockAccess,
   IconMessages,
   IconNotification,
-  IconPackages,
+  IconPackage,
   IconPalette,
-  IconServerOff,
+  IconReceipt,
   IconSettings,
+  IconStar,
+  IconTicket,
   IconTool,
+  IconTruckDelivery,
   IconUserCog,
-  IconUserOff,
   IconUsers,
 } from '@tabler/icons-react'
-import { AudioWaveform, Command, GalleryVerticalEnd } from 'lucide-react'
-import { ClerkLogo } from '@/assets/clerk-logo'
 import { type SidebarData } from '../types'
 
 export const sidebarData: SidebarData = {
   user: {
-    name: 'satnaing',
-    email: 'satnaingdev@gmail.com',
+    name: 'Ayesha Rahman',
+    email: 'ayesha@storely.io',
     avatar: '/avatars/shadcn.jpg',
   },
-  teams: [
-    {
-      name: 'Shadcn Admin',
-      logo: Command,
-      plan: 'Vite + ShadcnUI',
-    },
-    {
-      name: 'Acme Inc',
-      logo: GalleryVerticalEnd,
-      plan: 'Enterprise',
-    },
-    {
-      name: 'Acme Corp.',
-      logo: AudioWaveform,
-      plan: 'Startup',
-    },
-  ],
   navGroups: [
+    {
+      title: 'Overview',
+      items: [
+        { title: 'Dashboard', url: '/', icon: IconLayoutDashboard },
+        { title: 'Reports', url: '/reports', icon: IconChartBar },
+      ],
+    },
+    {
+      title: 'Catalog',
+      items: [
+        { title: 'Products', url: '/products', icon: IconPackage },
+        { title: 'Categories', url: '/categories', icon: IconCategory },
+        { title: 'Inventory', url: '/inventory', icon: IconBuildingWarehouse },
+        { title: 'Reviews', url: '/reviews', icon: IconStar },
+      ],
+    },
+    {
+      title: 'Sales',
+      items: [
+        { title: 'Orders', url: '/orders', icon: IconReceipt, badge: '12' },
+        { title: 'Customers', url: '/customers', icon: IconUsers },
+        { title: 'Payments', url: '/payments', icon: IconCreditCard },
+        { title: 'Shipping', url: '/shipping', icon: IconTruckDelivery },
+        { title: 'Coupons', url: '/coupons', icon: IconTicket },
+      ],
+    },
     {
       title: 'General',
       items: [
-        {
-          title: 'Dashboard',
-          url: '/',
-          icon: IconLayoutDashboard,
-        },
-        {
-          title: 'Tasks',
-          url: '/tasks',
-          icon: IconChecklist,
-        },
-        {
-          title: 'Apps',
-          url: '/apps',
-          icon: IconPackages,
-        },
-        {
-          title: 'Chats',
-          url: '/chats',
-          badge: '3',
-          icon: IconMessages,
-        },
-        {
-          title: 'Users',
-          url: '/users',
-          icon: IconUsers,
-        },
-        {
-          title: 'Secured by Clerk',
-          icon: ClerkLogo,
-          items: [
-            {
-              title: 'Sign In',
-              url: '/clerk/sign-in',
-            },
-            {
-              title: 'Sign Up',
-              url: '/clerk/sign-up',
-            },
-            {
-              title: 'User Management',
-              url: '/clerk/user-management',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      title: 'Pages',
-      items: [
-        {
-          title: 'Auth',
-          icon: IconLockAccess,
-          items: [
-            {
-              title: 'Sign In',
-              url: '/sign-in',
-            },
-            {
-              title: 'Sign In (2 Col)',
-              url: '/sign-in-2',
-            },
-            {
-              title: 'Sign Up',
-              url: '/sign-up',
-            },
-            {
-              title: 'Forgot Password',
-              url: '/forgot-password',
-            },
-            {
-              title: 'OTP',
-              url: '/otp',
-            },
-          ],
-        },
-        {
-          title: 'Errors',
-          icon: IconBug,
-          items: [
-            {
-              title: 'Unauthorized',
-              url: '/401',
-              icon: IconLock,
-            },
-            {
-              title: 'Forbidden',
-              url: '/403',
-              icon: IconUserOff,
-            },
-            {
-              title: 'Not Found',
-              url: '/404',
-              icon: IconError404,
-            },
-            {
-              title: 'Internal Server Error',
-              url: '/500',
-              icon: IconServerOff,
-            },
-            {
-              title: 'Maintenance Error',
-              url: '/503',
-              icon: IconBarrierBlock,
-            },
-          ],
-        },
-      ],
-    },
-    {
-      title: 'Other',
-      items: [
+        { title: 'Messages', url: '/chats', icon: IconMessages, badge: '3' },
         {
           title: 'Settings',
           icon: IconSettings,
           items: [
-            {
-              title: 'Profile',
-              url: '/settings',
-              icon: IconUserCog,
-            },
-            {
-              title: 'Account',
-              url: '/settings/account',
-              icon: IconTool,
-            },
+            { title: 'Profile', url: '/settings', icon: IconUserCog },
+            { title: 'Account', url: '/settings/account', icon: IconTool },
             {
               title: 'Appearance',
               url: '/settings/appearance',
@@ -192,11 +81,7 @@ export const sidebarData: SidebarData = {
             },
           ],
         },
-        {
-          title: 'Help Center',
-          url: '/help-center',
-          icon: IconHelp,
-        },
+        { title: 'Help Center', url: '/help-center', icon: IconHelp },
       ],
     },
   ],

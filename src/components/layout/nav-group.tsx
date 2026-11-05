@@ -33,7 +33,9 @@ export function NavGroup({ title, items }: NavGroup) {
   const href = useLocation({ select: (location) => location.href })
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>{title}</SidebarGroupLabel>
+      <SidebarGroupLabel className='text-[11px] font-medium tracking-wider uppercase'>
+        {title}
+      </SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => {
           const key = `${item.title}-${item.url}`
@@ -65,6 +67,7 @@ const SidebarMenuLink = ({ item, href }: { item: NavLink; href: string }) => {
         asChild
         isActive={checkIsActive(href, item)}
         tooltip={item.title}
+        className='h-9 data-[active=true]:font-medium data-[active=true]:shadow-[0_0_0_1px_var(--sidebar-accent-foreground)] dark:data-[active=true]:shadow-none'
       >
         <Link to={item.url} onClick={() => setOpenMobile(false)}>
           {item.icon && <item.icon />}
