@@ -29,8 +29,8 @@
   --chart-1: #6d5df5;
   --chart-2: #e5604d;
   --chart-3: #0e9f8c;
-  --chart-4: oklch(0.66 0.15 65);
-  --chart-5: oklch(0.6 0.15 240);
+  --chart-4: #c47f17;
+  --chart-5: #2f7fc1;
   --chart-grid: oklch(0.93 0.004 286);
 
   --sidebar: oklch(0.975 0.004 286);
@@ -68,8 +68,8 @@
   --chart-1: #8b80ff;
   --chart-2: #db5a45;
   --chart-3: #13998a;
-  --chart-4: oklch(0.72 0.14 75);
-  --chart-5: oklch(0.65 0.14 240);
+  --chart-4: #b8801f;
+  --chart-5: #3b8bd0;
   --chart-grid: oklch(1 0 0 / 7%);
 
   --sidebar: oklch(0.18 0.011 280);
@@ -200,5 +200,27 @@
   }
   to {
     height: 0;
+  }
+}
+
+/* Print / PDF export: hide app chrome, keep report content. */
+@media print {
+  [data-slot='sidebar'],
+  [data-sidebar='sidebar'],
+  header,
+  [data-print-hide],
+  button {
+    display: none !important;
+  }
+  #content {
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  body {
+    background: white;
+  }
+  section,
+  .rounded-2xl {
+    break-inside: avoid;
   }
 }

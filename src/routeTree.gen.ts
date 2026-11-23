@@ -29,20 +29,11 @@ import { Route as ClerkauthRouteImport } from './routes/clerk/(auth)/route'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings/route'
 import { Route as AuthenticatedUsersIndexImport } from './routes/_authenticated/users/index'
 import { Route as AuthenticatedTasksIndexImport } from './routes/_authenticated/tasks/index'
-import { Route as AuthenticatedShippingIndexImport } from './routes/_authenticated/shipping/index'
 import { Route as AuthenticatedSettingsIndexImport } from './routes/_authenticated/settings/index'
-import { Route as AuthenticatedReviewsIndexImport } from './routes/_authenticated/reviews/index'
-import { Route as AuthenticatedReportsIndexImport } from './routes/_authenticated/reports/index'
-import { Route as AuthenticatedProductsIndexImport } from './routes/_authenticated/products/index'
-import { Route as AuthenticatedPaymentsIndexImport } from './routes/_authenticated/payments/index'
-import { Route as AuthenticatedOrdersIndexImport } from './routes/_authenticated/orders/index'
-import { Route as AuthenticatedInventoryIndexImport } from './routes/_authenticated/inventory/index'
 import { Route as AuthenticatedHelpCenterIndexImport } from './routes/_authenticated/help-center/index'
-import { Route as AuthenticatedCustomersIndexImport } from './routes/_authenticated/customers/index'
-import { Route as AuthenticatedCouponsIndexImport } from './routes/_authenticated/coupons/index'
 import { Route as AuthenticatedChatsIndexImport } from './routes/_authenticated/chats/index'
-import { Route as AuthenticatedCategoriesIndexImport } from './routes/_authenticated/categories/index'
 import { Route as AuthenticatedAppsIndexImport } from './routes/_authenticated/apps/index'
+import { Route as AuthenticatedSectionIndexImport } from './routes/_authenticated/$section/index'
 import { Route as ClerkAuthenticatedUserManagementImport } from './routes/clerk/_authenticated/user-management'
 import { Route as ClerkauthSignUpImport } from './routes/clerk/(auth)/sign-up'
 import { Route as ClerkauthSignInImport } from './routes/clerk/(auth)/sign-in'
@@ -50,6 +41,7 @@ import { Route as AuthenticatedSettingsNotificationsImport } from './routes/_aut
 import { Route as AuthenticatedSettingsDisplayImport } from './routes/_authenticated/settings/display'
 import { Route as AuthenticatedSettingsAppearanceImport } from './routes/_authenticated/settings/appearance'
 import { Route as AuthenticatedSettingsAccountImport } from './routes/_authenticated/settings/account'
+import { Route as AuthenticatedSectionPageImport } from './routes/_authenticated/$section/$page'
 
 // Create/Update Routes
 
@@ -160,14 +152,6 @@ const AuthenticatedTasksIndexRoute = AuthenticatedTasksIndexImport.update({
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 
-const AuthenticatedShippingIndexRoute = AuthenticatedShippingIndexImport.update(
-  {
-    id: '/shipping/',
-    path: '/shipping/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any,
-)
-
 const AuthenticatedSettingsIndexRoute = AuthenticatedSettingsIndexImport.update(
   {
     id: '/',
@@ -176,47 +160,6 @@ const AuthenticatedSettingsIndexRoute = AuthenticatedSettingsIndexImport.update(
   } as any,
 )
 
-const AuthenticatedReviewsIndexRoute = AuthenticatedReviewsIndexImport.update({
-  id: '/reviews/',
-  path: '/reviews/',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-
-const AuthenticatedReportsIndexRoute = AuthenticatedReportsIndexImport.update({
-  id: '/reports/',
-  path: '/reports/',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-
-const AuthenticatedProductsIndexRoute = AuthenticatedProductsIndexImport.update(
-  {
-    id: '/products/',
-    path: '/products/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any,
-)
-
-const AuthenticatedPaymentsIndexRoute = AuthenticatedPaymentsIndexImport.update(
-  {
-    id: '/payments/',
-    path: '/payments/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any,
-)
-
-const AuthenticatedOrdersIndexRoute = AuthenticatedOrdersIndexImport.update({
-  id: '/orders/',
-  path: '/orders/',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-
-const AuthenticatedInventoryIndexRoute =
-  AuthenticatedInventoryIndexImport.update({
-    id: '/inventory/',
-    path: '/inventory/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-
 const AuthenticatedHelpCenterIndexRoute =
   AuthenticatedHelpCenterIndexImport.update({
     id: '/help-center/',
@@ -224,35 +167,21 @@ const AuthenticatedHelpCenterIndexRoute =
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 
-const AuthenticatedCustomersIndexRoute =
-  AuthenticatedCustomersIndexImport.update({
-    id: '/customers/',
-    path: '/customers/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-
-const AuthenticatedCouponsIndexRoute = AuthenticatedCouponsIndexImport.update({
-  id: '/coupons/',
-  path: '/coupons/',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-
 const AuthenticatedChatsIndexRoute = AuthenticatedChatsIndexImport.update({
   id: '/chats/',
   path: '/chats/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 
-const AuthenticatedCategoriesIndexRoute =
-  AuthenticatedCategoriesIndexImport.update({
-    id: '/categories/',
-    path: '/categories/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-
 const AuthenticatedAppsIndexRoute = AuthenticatedAppsIndexImport.update({
   id: '/apps/',
   path: '/apps/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+
+const AuthenticatedSectionIndexRoute = AuthenticatedSectionIndexImport.update({
+  id: '/$section/',
+  path: '/$section/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 
@@ -302,6 +231,12 @@ const AuthenticatedSettingsAccountRoute =
     path: '/account',
     getParentRoute: () => AuthenticatedSettingsRouteRoute,
   } as any)
+
+const AuthenticatedSectionPageRoute = AuthenticatedSectionPageImport.update({
+  id: '/$section/$page',
+  path: '/$section/$page',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 // Populate the FileRoutesByPath interface
 
@@ -419,6 +354,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIndexImport
       parentRoute: typeof AuthenticatedRouteImport
     }
+    '/_authenticated/$section/$page': {
+      id: '/_authenticated/$section/$page'
+      path: '/$section/$page'
+      fullPath: '/$section/$page'
+      preLoaderRoute: typeof AuthenticatedSectionPageImport
+      parentRoute: typeof AuthenticatedRouteImport
+    }
     '/_authenticated/settings/account': {
       id: '/_authenticated/settings/account'
       path: '/account'
@@ -468,18 +410,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClerkAuthenticatedUserManagementImport
       parentRoute: typeof ClerkAuthenticatedRouteImport
     }
+    '/_authenticated/$section/': {
+      id: '/_authenticated/$section/'
+      path: '/$section'
+      fullPath: '/$section'
+      preLoaderRoute: typeof AuthenticatedSectionIndexImport
+      parentRoute: typeof AuthenticatedRouteImport
+    }
     '/_authenticated/apps/': {
       id: '/_authenticated/apps/'
       path: '/apps'
       fullPath: '/apps'
       preLoaderRoute: typeof AuthenticatedAppsIndexImport
-      parentRoute: typeof AuthenticatedRouteImport
-    }
-    '/_authenticated/categories/': {
-      id: '/_authenticated/categories/'
-      path: '/categories'
-      fullPath: '/categories'
-      preLoaderRoute: typeof AuthenticatedCategoriesIndexImport
       parentRoute: typeof AuthenticatedRouteImport
     }
     '/_authenticated/chats/': {
@@ -489,67 +431,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedChatsIndexImport
       parentRoute: typeof AuthenticatedRouteImport
     }
-    '/_authenticated/coupons/': {
-      id: '/_authenticated/coupons/'
-      path: '/coupons'
-      fullPath: '/coupons'
-      preLoaderRoute: typeof AuthenticatedCouponsIndexImport
-      parentRoute: typeof AuthenticatedRouteImport
-    }
-    '/_authenticated/customers/': {
-      id: '/_authenticated/customers/'
-      path: '/customers'
-      fullPath: '/customers'
-      preLoaderRoute: typeof AuthenticatedCustomersIndexImport
-      parentRoute: typeof AuthenticatedRouteImport
-    }
     '/_authenticated/help-center/': {
       id: '/_authenticated/help-center/'
       path: '/help-center'
       fullPath: '/help-center'
       preLoaderRoute: typeof AuthenticatedHelpCenterIndexImport
-      parentRoute: typeof AuthenticatedRouteImport
-    }
-    '/_authenticated/inventory/': {
-      id: '/_authenticated/inventory/'
-      path: '/inventory'
-      fullPath: '/inventory'
-      preLoaderRoute: typeof AuthenticatedInventoryIndexImport
-      parentRoute: typeof AuthenticatedRouteImport
-    }
-    '/_authenticated/orders/': {
-      id: '/_authenticated/orders/'
-      path: '/orders'
-      fullPath: '/orders'
-      preLoaderRoute: typeof AuthenticatedOrdersIndexImport
-      parentRoute: typeof AuthenticatedRouteImport
-    }
-    '/_authenticated/payments/': {
-      id: '/_authenticated/payments/'
-      path: '/payments'
-      fullPath: '/payments'
-      preLoaderRoute: typeof AuthenticatedPaymentsIndexImport
-      parentRoute: typeof AuthenticatedRouteImport
-    }
-    '/_authenticated/products/': {
-      id: '/_authenticated/products/'
-      path: '/products'
-      fullPath: '/products'
-      preLoaderRoute: typeof AuthenticatedProductsIndexImport
-      parentRoute: typeof AuthenticatedRouteImport
-    }
-    '/_authenticated/reports/': {
-      id: '/_authenticated/reports/'
-      path: '/reports'
-      fullPath: '/reports'
-      preLoaderRoute: typeof AuthenticatedReportsIndexImport
-      parentRoute: typeof AuthenticatedRouteImport
-    }
-    '/_authenticated/reviews/': {
-      id: '/_authenticated/reviews/'
-      path: '/reviews'
-      fullPath: '/reviews'
-      preLoaderRoute: typeof AuthenticatedReviewsIndexImport
       parentRoute: typeof AuthenticatedRouteImport
     }
     '/_authenticated/settings/': {
@@ -558,13 +444,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/settings/'
       preLoaderRoute: typeof AuthenticatedSettingsIndexImport
       parentRoute: typeof AuthenticatedSettingsRouteImport
-    }
-    '/_authenticated/shipping/': {
-      id: '/_authenticated/shipping/'
-      path: '/shipping'
-      fullPath: '/shipping'
-      preLoaderRoute: typeof AuthenticatedShippingIndexImport
-      parentRoute: typeof AuthenticatedRouteImport
     }
     '/_authenticated/tasks/': {
       id: '/_authenticated/tasks/'
@@ -611,19 +490,11 @@ const AuthenticatedSettingsRouteRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedSettingsRouteRoute: typeof AuthenticatedSettingsRouteRouteWithChildren
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
+  AuthenticatedSectionPageRoute: typeof AuthenticatedSectionPageRoute
+  AuthenticatedSectionIndexRoute: typeof AuthenticatedSectionIndexRoute
   AuthenticatedAppsIndexRoute: typeof AuthenticatedAppsIndexRoute
-  AuthenticatedCategoriesIndexRoute: typeof AuthenticatedCategoriesIndexRoute
   AuthenticatedChatsIndexRoute: typeof AuthenticatedChatsIndexRoute
-  AuthenticatedCouponsIndexRoute: typeof AuthenticatedCouponsIndexRoute
-  AuthenticatedCustomersIndexRoute: typeof AuthenticatedCustomersIndexRoute
   AuthenticatedHelpCenterIndexRoute: typeof AuthenticatedHelpCenterIndexRoute
-  AuthenticatedInventoryIndexRoute: typeof AuthenticatedInventoryIndexRoute
-  AuthenticatedOrdersIndexRoute: typeof AuthenticatedOrdersIndexRoute
-  AuthenticatedPaymentsIndexRoute: typeof AuthenticatedPaymentsIndexRoute
-  AuthenticatedProductsIndexRoute: typeof AuthenticatedProductsIndexRoute
-  AuthenticatedReportsIndexRoute: typeof AuthenticatedReportsIndexRoute
-  AuthenticatedReviewsIndexRoute: typeof AuthenticatedReviewsIndexRoute
-  AuthenticatedShippingIndexRoute: typeof AuthenticatedShippingIndexRoute
   AuthenticatedTasksIndexRoute: typeof AuthenticatedTasksIndexRoute
   AuthenticatedUsersIndexRoute: typeof AuthenticatedUsersIndexRoute
 }
@@ -631,19 +502,11 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSettingsRouteRoute: AuthenticatedSettingsRouteRouteWithChildren,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+  AuthenticatedSectionPageRoute: AuthenticatedSectionPageRoute,
+  AuthenticatedSectionIndexRoute: AuthenticatedSectionIndexRoute,
   AuthenticatedAppsIndexRoute: AuthenticatedAppsIndexRoute,
-  AuthenticatedCategoriesIndexRoute: AuthenticatedCategoriesIndexRoute,
   AuthenticatedChatsIndexRoute: AuthenticatedChatsIndexRoute,
-  AuthenticatedCouponsIndexRoute: AuthenticatedCouponsIndexRoute,
-  AuthenticatedCustomersIndexRoute: AuthenticatedCustomersIndexRoute,
   AuthenticatedHelpCenterIndexRoute: AuthenticatedHelpCenterIndexRoute,
-  AuthenticatedInventoryIndexRoute: AuthenticatedInventoryIndexRoute,
-  AuthenticatedOrdersIndexRoute: AuthenticatedOrdersIndexRoute,
-  AuthenticatedPaymentsIndexRoute: AuthenticatedPaymentsIndexRoute,
-  AuthenticatedProductsIndexRoute: AuthenticatedProductsIndexRoute,
-  AuthenticatedReportsIndexRoute: AuthenticatedReportsIndexRoute,
-  AuthenticatedReviewsIndexRoute: AuthenticatedReviewsIndexRoute,
-  AuthenticatedShippingIndexRoute: AuthenticatedShippingIndexRoute,
   AuthenticatedTasksIndexRoute: AuthenticatedTasksIndexRoute,
   AuthenticatedUsersIndexRoute: AuthenticatedUsersIndexRoute,
 }
@@ -710,6 +573,7 @@ export interface FileRoutesByFullPath {
   '/500': typeof errors500Route
   '/503': typeof errors503Route
   '/': typeof AuthenticatedIndexRoute
+  '/$section/$page': typeof AuthenticatedSectionPageRoute
   '/settings/account': typeof AuthenticatedSettingsAccountRoute
   '/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
   '/settings/display': typeof AuthenticatedSettingsDisplayRoute
@@ -717,20 +581,11 @@ export interface FileRoutesByFullPath {
   '/clerk/sign-in': typeof ClerkauthSignInRoute
   '/clerk/sign-up': typeof ClerkauthSignUpRoute
   '/clerk/user-management': typeof ClerkAuthenticatedUserManagementRoute
+  '/$section': typeof AuthenticatedSectionIndexRoute
   '/apps': typeof AuthenticatedAppsIndexRoute
-  '/categories': typeof AuthenticatedCategoriesIndexRoute
   '/chats': typeof AuthenticatedChatsIndexRoute
-  '/coupons': typeof AuthenticatedCouponsIndexRoute
-  '/customers': typeof AuthenticatedCustomersIndexRoute
   '/help-center': typeof AuthenticatedHelpCenterIndexRoute
-  '/inventory': typeof AuthenticatedInventoryIndexRoute
-  '/orders': typeof AuthenticatedOrdersIndexRoute
-  '/payments': typeof AuthenticatedPaymentsIndexRoute
-  '/products': typeof AuthenticatedProductsIndexRoute
-  '/reports': typeof AuthenticatedReportsIndexRoute
-  '/reviews': typeof AuthenticatedReviewsIndexRoute
   '/settings/': typeof AuthenticatedSettingsIndexRoute
-  '/shipping': typeof AuthenticatedShippingIndexRoute
   '/tasks': typeof AuthenticatedTasksIndexRoute
   '/users': typeof AuthenticatedUsersIndexRoute
 }
@@ -748,6 +603,7 @@ export interface FileRoutesByTo {
   '/500': typeof errors500Route
   '/503': typeof errors503Route
   '/': typeof AuthenticatedIndexRoute
+  '/$section/$page': typeof AuthenticatedSectionPageRoute
   '/settings/account': typeof AuthenticatedSettingsAccountRoute
   '/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
   '/settings/display': typeof AuthenticatedSettingsDisplayRoute
@@ -755,20 +611,11 @@ export interface FileRoutesByTo {
   '/clerk/sign-in': typeof ClerkauthSignInRoute
   '/clerk/sign-up': typeof ClerkauthSignUpRoute
   '/clerk/user-management': typeof ClerkAuthenticatedUserManagementRoute
+  '/$section': typeof AuthenticatedSectionIndexRoute
   '/apps': typeof AuthenticatedAppsIndexRoute
-  '/categories': typeof AuthenticatedCategoriesIndexRoute
   '/chats': typeof AuthenticatedChatsIndexRoute
-  '/coupons': typeof AuthenticatedCouponsIndexRoute
-  '/customers': typeof AuthenticatedCustomersIndexRoute
   '/help-center': typeof AuthenticatedHelpCenterIndexRoute
-  '/inventory': typeof AuthenticatedInventoryIndexRoute
-  '/orders': typeof AuthenticatedOrdersIndexRoute
-  '/payments': typeof AuthenticatedPaymentsIndexRoute
-  '/products': typeof AuthenticatedProductsIndexRoute
-  '/reports': typeof AuthenticatedReportsIndexRoute
-  '/reviews': typeof AuthenticatedReviewsIndexRoute
   '/settings': typeof AuthenticatedSettingsIndexRoute
-  '/shipping': typeof AuthenticatedShippingIndexRoute
   '/tasks': typeof AuthenticatedTasksIndexRoute
   '/users': typeof AuthenticatedUsersIndexRoute
 }
@@ -791,6 +638,7 @@ export interface FileRoutesById {
   '/(errors)/500': typeof errors500Route
   '/(errors)/503': typeof errors503Route
   '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/$section/$page': typeof AuthenticatedSectionPageRoute
   '/_authenticated/settings/account': typeof AuthenticatedSettingsAccountRoute
   '/_authenticated/settings/appearance': typeof AuthenticatedSettingsAppearanceRoute
   '/_authenticated/settings/display': typeof AuthenticatedSettingsDisplayRoute
@@ -798,20 +646,11 @@ export interface FileRoutesById {
   '/clerk/(auth)/sign-in': typeof ClerkauthSignInRoute
   '/clerk/(auth)/sign-up': typeof ClerkauthSignUpRoute
   '/clerk/_authenticated/user-management': typeof ClerkAuthenticatedUserManagementRoute
+  '/_authenticated/$section/': typeof AuthenticatedSectionIndexRoute
   '/_authenticated/apps/': typeof AuthenticatedAppsIndexRoute
-  '/_authenticated/categories/': typeof AuthenticatedCategoriesIndexRoute
   '/_authenticated/chats/': typeof AuthenticatedChatsIndexRoute
-  '/_authenticated/coupons/': typeof AuthenticatedCouponsIndexRoute
-  '/_authenticated/customers/': typeof AuthenticatedCustomersIndexRoute
   '/_authenticated/help-center/': typeof AuthenticatedHelpCenterIndexRoute
-  '/_authenticated/inventory/': typeof AuthenticatedInventoryIndexRoute
-  '/_authenticated/orders/': typeof AuthenticatedOrdersIndexRoute
-  '/_authenticated/payments/': typeof AuthenticatedPaymentsIndexRoute
-  '/_authenticated/products/': typeof AuthenticatedProductsIndexRoute
-  '/_authenticated/reports/': typeof AuthenticatedReportsIndexRoute
-  '/_authenticated/reviews/': typeof AuthenticatedReviewsIndexRoute
   '/_authenticated/settings/': typeof AuthenticatedSettingsIndexRoute
-  '/_authenticated/shipping/': typeof AuthenticatedShippingIndexRoute
   '/_authenticated/tasks/': typeof AuthenticatedTasksIndexRoute
   '/_authenticated/users/': typeof AuthenticatedUsersIndexRoute
 }
@@ -834,6 +673,7 @@ export interface FileRouteTypes {
     | '/500'
     | '/503'
     | '/'
+    | '/$section/$page'
     | '/settings/account'
     | '/settings/appearance'
     | '/settings/display'
@@ -841,20 +681,11 @@ export interface FileRouteTypes {
     | '/clerk/sign-in'
     | '/clerk/sign-up'
     | '/clerk/user-management'
+    | '/$section'
     | '/apps'
-    | '/categories'
     | '/chats'
-    | '/coupons'
-    | '/customers'
     | '/help-center'
-    | '/inventory'
-    | '/orders'
-    | '/payments'
-    | '/products'
-    | '/reports'
-    | '/reviews'
     | '/settings/'
-    | '/shipping'
     | '/tasks'
     | '/users'
   fileRoutesByTo: FileRoutesByTo
@@ -871,6 +702,7 @@ export interface FileRouteTypes {
     | '/500'
     | '/503'
     | '/'
+    | '/$section/$page'
     | '/settings/account'
     | '/settings/appearance'
     | '/settings/display'
@@ -878,20 +710,11 @@ export interface FileRouteTypes {
     | '/clerk/sign-in'
     | '/clerk/sign-up'
     | '/clerk/user-management'
+    | '/$section'
     | '/apps'
-    | '/categories'
     | '/chats'
-    | '/coupons'
-    | '/customers'
     | '/help-center'
-    | '/inventory'
-    | '/orders'
-    | '/payments'
-    | '/products'
-    | '/reports'
-    | '/reviews'
     | '/settings'
-    | '/shipping'
     | '/tasks'
     | '/users'
   id:
@@ -912,6 +735,7 @@ export interface FileRouteTypes {
     | '/(errors)/500'
     | '/(errors)/503'
     | '/_authenticated/'
+    | '/_authenticated/$section/$page'
     | '/_authenticated/settings/account'
     | '/_authenticated/settings/appearance'
     | '/_authenticated/settings/display'
@@ -919,20 +743,11 @@ export interface FileRouteTypes {
     | '/clerk/(auth)/sign-in'
     | '/clerk/(auth)/sign-up'
     | '/clerk/_authenticated/user-management'
+    | '/_authenticated/$section/'
     | '/_authenticated/apps/'
-    | '/_authenticated/categories/'
     | '/_authenticated/chats/'
-    | '/_authenticated/coupons/'
-    | '/_authenticated/customers/'
     | '/_authenticated/help-center/'
-    | '/_authenticated/inventory/'
-    | '/_authenticated/orders/'
-    | '/_authenticated/payments/'
-    | '/_authenticated/products/'
-    | '/_authenticated/reports/'
-    | '/_authenticated/reviews/'
     | '/_authenticated/settings/'
-    | '/_authenticated/shipping/'
     | '/_authenticated/tasks/'
     | '/_authenticated/users/'
   fileRoutesById: FileRoutesById
@@ -997,19 +812,11 @@ export const routeTree = rootRoute
       "children": [
         "/_authenticated/settings",
         "/_authenticated/",
+        "/_authenticated/$section/$page",
+        "/_authenticated/$section/",
         "/_authenticated/apps/",
-        "/_authenticated/categories/",
         "/_authenticated/chats/",
-        "/_authenticated/coupons/",
-        "/_authenticated/customers/",
         "/_authenticated/help-center/",
-        "/_authenticated/inventory/",
-        "/_authenticated/orders/",
-        "/_authenticated/payments/",
-        "/_authenticated/products/",
-        "/_authenticated/reports/",
-        "/_authenticated/reviews/",
-        "/_authenticated/shipping/",
         "/_authenticated/tasks/",
         "/_authenticated/users/"
       ]
@@ -1081,6 +888,10 @@ export const routeTree = rootRoute
       "filePath": "_authenticated/index.tsx",
       "parent": "/_authenticated"
     },
+    "/_authenticated/$section/$page": {
+      "filePath": "_authenticated/$section/$page.tsx",
+      "parent": "/_authenticated"
+    },
     "/_authenticated/settings/account": {
       "filePath": "_authenticated/settings/account.tsx",
       "parent": "/_authenticated/settings"
@@ -1109,61 +920,25 @@ export const routeTree = rootRoute
       "filePath": "clerk/_authenticated/user-management.tsx",
       "parent": "/clerk/_authenticated"
     },
-    "/_authenticated/apps/": {
-      "filePath": "_authenticated/apps/index.tsx",
+    "/_authenticated/$section/": {
+      "filePath": "_authenticated/$section/index.tsx",
       "parent": "/_authenticated"
     },
-    "/_authenticated/categories/": {
-      "filePath": "_authenticated/categories/index.tsx",
+    "/_authenticated/apps/": {
+      "filePath": "_authenticated/apps/index.tsx",
       "parent": "/_authenticated"
     },
     "/_authenticated/chats/": {
       "filePath": "_authenticated/chats/index.tsx",
       "parent": "/_authenticated"
     },
-    "/_authenticated/coupons/": {
-      "filePath": "_authenticated/coupons/index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/customers/": {
-      "filePath": "_authenticated/customers/index.tsx",
-      "parent": "/_authenticated"
-    },
     "/_authenticated/help-center/": {
       "filePath": "_authenticated/help-center/index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/inventory/": {
-      "filePath": "_authenticated/inventory/index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/orders/": {
-      "filePath": "_authenticated/orders/index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/payments/": {
-      "filePath": "_authenticated/payments/index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/products/": {
-      "filePath": "_authenticated/products/index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/reports/": {
-      "filePath": "_authenticated/reports/index.tsx",
-      "parent": "/_authenticated"
-    },
-    "/_authenticated/reviews/": {
-      "filePath": "_authenticated/reviews/index.tsx",
       "parent": "/_authenticated"
     },
     "/_authenticated/settings/": {
       "filePath": "_authenticated/settings/index.tsx",
       "parent": "/_authenticated/settings"
-    },
-    "/_authenticated/shipping/": {
-      "filePath": "_authenticated/shipping/index.tsx",
-      "parent": "/_authenticated"
     },
     "/_authenticated/tasks/": {
       "filePath": "_authenticated/tasks/index.tsx",
