@@ -1,11 +1,18 @@
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import {
+  IconArrowLeft,
   IconArrowRight,
+  IconChartBar,
   IconDeviceFloppy,
   IconDownload,
   IconFileTypePdf,
+  IconLayoutDashboard,
+  IconMapSearch,
+  IconPackage,
   IconPrinter,
+  IconShoppingCart,
+  IconUsers,
 } from '@tabler/icons-react'
 import { toast } from 'sonner'
 import { downloadCsv } from '@/lib/format'
@@ -106,9 +113,9 @@ export function MiniTable({ spec }: { spec: MiniTableSpec }) {
       action={
         spec.href && (
           <Button asChild variant='ghost' size='sm' className='text-primary'>
-            <a href={spec.href}>
+            <Link to={spec.href as '/'}>
               View all <IconArrowRight />
-            </a>
+            </Link>
           </Button>
         )
       }
@@ -308,14 +315,57 @@ export function SettingsPage({
   )
 }
 
+const quickLinks = [
+  { label: 'All Orders', href: '/orders/all', icon: IconShoppingCart },
+  { label: 'All Products', href: '/catalog/products', icon: IconPackage },
+  { label: 'Customers', href: '/customers/all', icon: IconUsers },
+  { label: 'Reports', href: '/reports/sales', icon: IconChartBar },
+]
+
+/** Friendly 404 for unknown admin pages, with ways back into the app. */
 export function NotFoundModule() {
   return (
     <PageShell title='Page not found' crumbs={[{ label: 'Not found' }]}>
-      <div className='bg-card rounded-2xl border p-10 text-center'>
-        <p className='text-muted-foreground'>This admin page does not exist.</p>
-        <Button asChild className='mt-4'>
-          <Link to='/'>Back to dashboard</Link>
-        </Button>
+      <div className='bg-card flex flex-col items-center rounded-2xl border px-6 py-12 text-center sm:py-16'>
+        <span className='bg-accent text-accent-foreground flex size-16 items-center justify-center rounded-2xl'>
+          <IconMapSearch className='size-8' aria-hidden />
+        </span>
+        <p className='text-primary mt-6 text-sm font-semibold tracking-wider'>
+          404
+        </p>
+        <h2 className='mt-1 text-2xl font-semibold tracking-tight'>
+          We couldn’t find that page
+        </h2>
+        <p className='text-muted-foreground mt-2 max-w-md text-sm'>
+          The link may be outdated, or the page was moved. Try one of these
+          instead, or press{' '}
+          <kbd className='bg-muted rounded border px-1.5 py-0.5 font-mono text-xs'>
+            ⌘K
+          </kbd>{' '}
+          to search.
+        </p>
+        <div className='mt-8 grid w-full max-w-xl grid-cols-2 gap-3 sm:grid-cols-4'>
+          {quickLinks.map((q) => (
+            <Link
+              key={q.href}
+              to={q.href as '/'}
+              className='hover:border-primary hover:bg-accent/50 flex flex-col items-center gap-2 rounded-xl border p-4 text-sm font-medium transition-colors'
+            >
+              <q.icon className='text-primary size-5' aria-hidden />
+              {q.label}
+            </Link>
+          ))}
+        </div>
+        <div className='mt-8 flex flex-wrap justify-center gap-2'>
+          <Button variant='outline' onClick={() => window.history.back()}>
+            <IconArrowLeft /> Go back
+          </Button>
+          <Button asChild>
+            <Link to='/'>
+              <IconLayoutDashboard /> Back to dashboard
+            </Link>
+          </Button>
+        </div>
       </div>
     </PageShell>
   )

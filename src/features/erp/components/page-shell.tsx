@@ -41,9 +41,9 @@ export function PageShell({
                 <li key={c.label} className='flex items-center gap-1'>
                   <IconChevronRight className='size-3' aria-hidden />
                   {c.href && i < crumbs.length - 1 ? (
-                    <a href={c.href} className='hover:text-foreground'>
+                    <Link to={c.href as '/'} className='hover:text-foreground'>
                       {c.label}
-                    </a>
+                    </Link>
                   ) : (
                     <span
                       className={
